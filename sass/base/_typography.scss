@@ -1,0 +1,11 @@
+@use "../abstracts" as ab;
+
+/**
+ * Basic typography style for copy text
+ */
+body {
+  font-family: ab.$font-principal;
+  font-size: ab.$normal-font-size;
+  padding: 0;
+  margin: 0;
+}

@@ -1,0 +1,62 @@
+// -----------------------------------------------------------------------------
+// This file contains all application-wide Sass variables.
+// -----------------------------------------------------------------------------
+
+/// Regular font family
+$font-principal: "Poppins", sans-serif;
+
+/// Copy text color
+$title-color: #264065;
+$neutral-color: #ffffff;
+$bottom-color: #a9d6cb;
+$commenit-color: #d4ebe5;
+$color_transparent: rgba(255, 255, 255, 0.7);
+$gray-color: #909090;
+$secundary-color: #faf8f5;
+$black-color: hsl(0, 0%, 0%);
+$white-color-principal: #faf9fc;
+$secundary-color: #faf8f5;
+$commenit-color: #d4ebe5;
+/// Container's maximum width
+
+/// Breakpoints map
+$bp-tablet: 768px;
+$bp-tablet-horizontal: 1024px;
+$bp-desktop: 1200px;
+$bp-desktop-xl: 1440px;
+$bp-desktop-primary: 1900px;
+
+$tablet: $bp-tablet;
+$tablethorizontal: $bp-tablet-horizontal;
+$desktop: $bp-desktop;
+$desktop-xl: $bp-desktop-xl;
+$desktop-primary: $bp-desktop-primary;
+
+/// Relative or absolute URL where all assets are served from
+/// @type String
+/// @example scss - When using a CDN
+///   $base-url: 'https://cdn.example.com/assets/';
+$base-url: "/assets/" !default;
+
+///Fixed
+$header-height: 3.5rem;
+
+/*================ Font weight ==============*/
+$font-light: 200;
+$font-regular: 400;
+$font-semi-bold: 600;
+
+/* font size */
+$h1-font-size: 1.5rem;
+$normal-font-size: 0.938rem;
+
+/* z-index */
+$z-tooltip: 10;
+$z-fixed: 100;
+
+/* Responsive typography */
+@media screen and (min-width: 1150px) {
+  :root {
+    $norma-font-size: 1rem;
+  }
+}

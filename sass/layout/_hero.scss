@@ -1,0 +1,168 @@
+@use "../abstracts" as ab;
+.main-principal {
+  @include ab.breakpoint(ab.$desktop) {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: calc(100vw - 60%);
+      height: 650px;
+      background-color: ab.$bottom-color;
+      z-index: 0;
+    }
+  }
+  .container {
+    max-width: 1200px;
+    padding: 10px 20px;
+
+    @include ab.breakpoint(ab.$desktop) {
+      position: relative;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      grid-template-rows: 50% 35% 15%;
+      position: relative;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg width='473' height='437' viewBox='0 0 473 437' fill='%23e8e8e8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M328.624 210.026C330.006 174.31 324.006 138.692 310.998 105.399C297.99 72.1071 278.254 41.8561 253.024 16.5375L236.25 0L219.476 16.5375C195.231 40.5916 176.018 69.2322 162.957 100.789C149.896 132.346 143.249 166.187 143.404 200.34C143.404 203.647 143.404 206.955 143.404 210.026C107.204 188.342 65.8221 176.833 23.625 176.715H1.8664e-08V200.34C-0.000735761 258.908 21.7532 315.388 61.0413 358.823C100.329 402.258 154.351 429.552 212.625 435.409V436.59H259.875V435.409C318.149 429.552 372.171 402.258 411.459 358.823C450.747 315.388 472.501 258.908 472.5 200.34V176.715H448.875C406.517 176.748 364.961 188.26 328.624 210.026ZM236.25 68.7487C256.529 94.5554 270.558 124.706 277.239 156.84C283.919 188.974 283.071 222.218 274.759 253.969C259.235 270.896 246.262 289.997 236.25 310.669C226.238 289.997 213.265 270.896 197.741 253.969C193.123 236.464 190.741 218.444 190.654 200.34C190.482 152.573 206.561 106.169 236.25 68.7487ZM48.9038 225.619C89.9413 231.148 128.027 250.002 157.307 279.283C186.587 308.563 205.441 346.649 210.971 387.686C169.934 382.156 131.848 363.302 102.568 334.022C73.2875 304.742 54.4336 266.656 48.9038 225.619ZM261.529 387.686C267.059 346.649 285.913 308.563 315.193 279.283C344.473 250.002 382.559 231.148 423.596 225.619C418.066 266.656 399.212 304.742 369.932 334.022C340.652 363.302 302.566 382.156 261.529 387.686Z' fill='%23909090'/%3E%3C/svg%3E");
+
+      background-repeat: no-repeat;
+      background-position: bottom 178px right;
+      background-size: 30%;
+    }
+  }
+  h1 {
+    margin-top: 50px;
+    color: ab.$title-color;
+    font-size: 42px;
+    max-width: 350px;
+    @include ab.breakpoint(ab.$tablet) {
+      font-size: 44px;
+      max-width: 760px;
+    }
+    @include ab.breakpoint(ab.$desktop) {
+      margin-top: 100px;
+      font-size: 60px;
+    }
+  }
+
+  p {
+    margin: 0;
+    max-width: 210px;
+    color: ab.$gray-color;
+    margin-bottom: 40px;
+
+    @include ab.breakpoint(ab.$tablet) {
+      max-width: 560px;
+      font-size: 18px;
+    }
+  }
+}
+
+.btn__play {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+  p {
+    margin: 0;
+    padding: 0;
+  }
+  &-link {
+    display: inline-flex;
+    padding: 10px 10px;
+    background-color: ab.$neutral-color;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px darkslategray;
+    transition: all ease-out 0.7s;
+    &:hover {
+      background-color: ab.$color-transparent;
+      color: ab.$title-color;
+      backdrop-filter: blur(1px);
+      box-shadow: 0 2px 4px red;
+    }
+  }
+}
+
+.btn__hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  @include ab.breakpoint(ab.$desktop) {
+    grid-area: 2 / 1 / span 1 / span 1;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 30px;
+  }
+
+  &-book {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    background-color: ab.$title-color;
+    color: ab.$neutral-color;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 30px;
+    &:hover {
+      background-color: ab.$black-color;
+      color: ab.$neutral-color;
+    }
+    @include ab.breakpoint(ab.$desktop) {
+      width: 250px;
+    }
+  }
+}
+
+.hero__image {
+  display: flex;
+  margin-top: 40px;
+  margin-bottom: 100px;
+  background-image: url("../../assets/mobile-hero.png");
+  transform: rotate(2deg);
+  background-color: ab.$color-transparent;
+  border-radius: 30px;
+  box-shadow: 0 1px 1px gray;
+  width: 350px;
+  height: 450px;
+  position: relative;
+  @include ab.breakpoint(ab.$tablet) {
+    width: 500px;
+    background-repeat: no-repeat;
+    height: 600px;
+
+    background-size: cover;
+  }
+  @include ab.breakpoint(ab.$desktop) {
+    display: none;
+  }
+  .hero__badge {
+    position: absolute;
+    transform: rotate(-2deg);
+    bottom: -45px;
+    left: 0px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 180px;
+
+    &-title {
+      font-size: 12px;
+      color: ab.$title-color;
+      font-weight: ab.$font-semi-bold;
+    }
+
+    p {
+      font-size: 14px;
+      font-weight: ab.$font-regular;
+      margin-top: 5px;
+      color: #1a1a2e;
+    }
+  }
+}

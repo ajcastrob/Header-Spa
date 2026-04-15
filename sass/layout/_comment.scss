@@ -1,0 +1,54 @@
+@use "../abstracts" as ab;
+
+.hero__comment {
+  display: none;
+  @include ab.breakpoint(ab.$desktop-xl) {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    aside:first-child {
+      top: -440px;
+      left: 50px;
+
+      margin-left: 403px;
+      margin-bottom: 150px;
+    }
+    img {
+      width: 10%;
+    }
+  }
+}
+
+aside.comment {
+  display: none;
+  @include ab.breakpoint(ab.$desktop-xl) {
+    display: block;
+    position: absolute;
+    border-radius: 15px;
+    font-size: 14px;
+    background-color: ab.$commenit-color;
+    padding: 10px 30px;
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    width: 285px;
+    h4 {
+      font-size: 15px;
+      color: ab.$title-color;
+    }
+    p {
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 300;
+    }
+    &:last-child {
+      bottom: 45px;
+      left: 346px;
+      box-shadow: none;
+      backdrop-filter: none;
+      background-color: ab.$color-transparent;
+    }
+  }
+}
